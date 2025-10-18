@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Video Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Random Video Chat</h1>
+            <p class="subtitle">Connect with strangers around the world</p>
+        </header>
+
+        <div class="video-container">
+            <div class="video-wrapper">
+                <video id="localVideo" autoplay muted playsinline></video>
+                <div class="video-label">You</div>
+            </div>
+            <div class="video-wrapper">
+                <video id="remoteVideo" autoplay playsinline></video>
+                <div class="video-label">Stranger</div>
+                <div id="waitingMessage" class="waiting-message">
+                    <div class="spinner"></div>
+                    <p>Looking for someone...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div id="chatBox" class="chat-box"></div>
+            <div class="chat-input-container">
+                <input type="text" id="chatInput" placeholder="Type a message..." disabled>
+                <button id="sendBtn" disabled>Send</button>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-primary">Start</button>
+            <button id="nextBtn" class="btn btn-secondary" disabled>Next</button>
+            <button id="stopBtn" class="btn btn-danger" disabled>Stop</button>
+            <button id="toggleVideoBtn" class="btn btn-secondary" disabled>
+                <span>📹</span> Video
+            </button>
+            <button id="toggleAudioBtn" class="btn btn-secondary" disabled>
+                <span>🎤</span> Audio
+            </button>
+        </div>
+
+        <div class="status">
+            <span id="statusText">Click "Start" to begin</span>
+            <span id="onlineCount" class="online-count"></span>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
